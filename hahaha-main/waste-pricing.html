@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrade - Waste Pricing</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="waste-pricing.css">
+<script src="db.js"></script>
+</head>
+<body class="dashboard-page">
+
+    <!-- HAMBURGER -->
+    <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="brand-name">EcoTrade</span>
+    </button>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item">Dashboard</a>
+            <a href="waste-pricing.html" class="nav-item active">Waste Pricing</a>
+            <a href="#" class="nav-item">Geolocation</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="profile-pic" id="profile-initial">J</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">Juan</span>
+                    <span class="user-status">Pro Member</span>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <a href="#" class="settings-btn" title="Settings" onclick="toggleSettingsDropdown(event)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+                <div class="settings-dropdown" id="settings-dropdown">
+                    <a href="#" class="dropdown-item" onclick="editProfile(event)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Edit Profile
+                    </a>
+                    <a href="#" class="dropdown-item logout" onclick="handleLogout(event)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Log Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" id="main-content">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <div>
+                <h1>Waste Pricing</h1>
+                <p>Current buying prices per kg for recyclable materials in Davao City</p>
+            </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stat-row">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div>
+                    <div class="stat-label">Materials</div>
+                    <div class="stat-value" id="stat-total">7</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div>
+                    <div class="stat-label">Highest Rate</div>
+                    <div class="stat-value" id="stat-highest">₱180.00</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📉</div>
+                <div>
+                    <div class="stat-label">Lowest Rate</div>
+                    <div class="stat-value" id="stat-lowest">₱1.80</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🕐</div>
+                <div>
+                    <div class="stat-label">Last Updated</div>
+                    <div class="stat-value" style="font-size:15px;" id="stat-date">Today</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search material..." id="search-input" oninput="filterCards()">
+            </div>
+            <select class="filter-select" id="trend-filter" onchange="filterCards()">
+                <option value="all">All Trends</option>
+                <option value="rising">↑ Rising</option>
+                <option value="falling">↓ Falling</option>
+                <option value="stable">— Stable</option>
+            </select>
+            <button class="clear-btn" onclick="clearFilters()">✕ Clear</button>
+        </div>
+
+        <!-- PRICE CARDS -->
+        <div class="materials-grid" id="price-grid"></div>
+    </main>
+
+    <script src="db.js"></script>
+<script src="waste-pricing.js"></script>
+</body>
+</html>

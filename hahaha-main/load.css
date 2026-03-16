@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+/* ─────────────────────────────────────────
+   RESET
+───────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ─────────────────────────────────────────
+   BASE / BODY
+───────────────────────────────────────── */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0a0f0a;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   BACKGROUND ANIMATED CIRCLES
+───────────────────────────────────────── */
+.bg-circles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: pulse 4s ease-in-out infinite alternate;
+}
+
+.circle-1 { width: 500px; height: 500px; background: #22c55e; top: -100px; left: -100px; animation-delay: 0s; }
+.circle-2 { width: 400px; height: 400px; background: #16a34a; bottom: -100px; right: -100px; animation-delay: 1s; }
+.circle-3 { width: 300px; height: 300px; background: #4ade80; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0.5s; }
+
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.1; }
+  to   { transform: scale(1.2); opacity: 0.2; }
+}
+
+/* ─────────────────────────────────────────
+   SPLASH CONTAINER
+───────────────────────────────────────── */
+.splash {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────
+   LOGO ICON BOX
+───────────────────────────────────────── */
+.logo-wrap {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(34, 197, 94, 0.4);
+  animation: logoPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+}
+
+@keyframes logoPop {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.logo-wrap svg { width: 60px; height: 60px; fill: white; }
+
+/* ─────────────────────────────────────────
+   APP NAME HEADING
+───────────────────────────────────────── */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -1px;
+  animation: slideUp 0.8s ease 0.5s both;
+}
+
+/* Green accent on "Trade" */
+h1 span { color: #22c55e; }
+
+/* ─────────────────────────────────────────
+   TAGLINE
+───────────────────────────────────────── */
+p.tagline {
+  color: #6b7280;
+  font-size: 1.1rem;
+  margin-top: 8px;
+  animation: slideUp 0.8s ease 0.7s both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────
+   LOADING BAR
+───────────────────────────────────────── */
+.loader-bar {
+  width: 280px;
+  height: 4px;
+  background: #1f2937;
+  border-radius: 999px;
+  margin: 40px auto 0;
+  overflow: hidden;
+  animation: slideUp 0.8s ease 0.9s both;
+}
+
+/* Animated green fill */
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+  border-radius: 999px;
+  animation: load 2.5s ease 1s forwards;
+}
+
+@keyframes load {
+  0%   { width: 0%; }
+  60%  { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* ─────────────────────────────────────────
+   BOUNCING DOTS
+───────────────────────────────────────── */
+.dots {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  animation: slideUp 0.8s ease 1s both;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+
+/* Staggered delay per dot */
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50%       { transform: translateY(-8px); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────
+   FADE OUT — triggered by JS before redirect
+───────────────────────────────────────── */
+.fade-out {
+  animation: fadeOut 0.8s ease forwards !important;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; pointer-events: none; }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrade - User Dashboard</title>
+    
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="db.js"></script>
+    <script src="dashboard.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+    <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="brand-name">EcoTrade</span>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="dashboard.html" class="nav-item active">Dashboard</a>
+            <a href="waste-pricing.html" class="nav-item">Waste Pricing</a>
+            <a href="#" id="geo-nav-item" class="nav-item">Geolocation</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="profile-pic" id="profile-initial">J</div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">Juan</span>
+                    <span class="user-status">Pro Member</span>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <a href="#" class="settings-btn" title="Settings" onclick="toggleSettingsDropdown(event)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+                <div class="settings-dropdown" id="settings-dropdown">
+                    <a href="#" class="dropdown-item" onclick="editProfile(event)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Edit Profile
+                    </a>
+                    <a href="#" class="dropdown-item logout" onclick="handleLogout(event)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Log Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="main-content">
+        <header class="header">
+            <h1 id="welcome-text">Good morning, Juan 👋</h1>
+            <p>Find the best prices and nearest shops today.</p>
+        </header>
+
+        <div class="user-grid">
+            <div class="left-column">
+                <section class="pricing-card">
+                    <h3>Current Waste Prices</h3>
+                    <div class="price-grid">
+                        <div class="price-tile">
+                            <span class="material">PET Plastic</span>
+                            <span class="price">₱12.50</span>
+                        </div>
+                        <div class="price-tile">
+                            <span class="material">Scrap Metal</span>
+                            <span class="price">₱28.00</span>
+                        </div>
+                        <div class="price-tile">
+                            <span class="material">Cardboard</span>
+                            <span class="price">₱5.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="statistics-container">
+                    <div class="stats-header">
+                        <div>
+                            <h3>Monthly Exchange Overview</h3>
+                            <p class="stats-subtitle">Jan – Dec 2025 · Davao City</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="legend-dot" style="background:#4ade80"></span> Plastic</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#60a5fa"></span> Metal</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#fbbf24"></span> Cardboard</span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="map-container">
+                    <div class="map-header">
+                        <h3>Nearby Junkshops Map</h3>
+                        <button id="find-junkshops" class="map-btn">Show Nearest Shops</button>
+                    </div>
+                    <div id="map"></div>
+                </section>
+            </div>
+
+            <aside class="right-column">
+                <div class="sidebar-map-header">
+                    <div>
+                        <h3>Nearby Junkshops</h3>
+                        <p>3 shops found near you</p>
+                    </div>
+                    <span class="map-city-badge">Davao City</span>
+                </div>
+
+                <div id="sidebar-map"></div>
+
+                <div class="sidebar-shop-list">
+                    <div id="smap-shop-0" class="sidebar-shop-row" onclick="smapFocus(0)">
+                        <div class="shop-dot" style="background:#4ade80;"></div>
+                        <div class="shop-info">
+                            <p class="shop-title">Green Recycle Hub</p>
+                            <p class="shop-dist">0.8 km away</p>
+                        </div>
+                        <span class="shop-badge open">Open</span>
+                    </div>
+                    <div id="smap-shop-1" class="sidebar-shop-row" onclick="smapFocus(1)">
+                        <div class="shop-dot" style="background:#fbbf24;"></div>
+                        <div class="shop-info">
+                            <p class="shop-title">Metro Scrap Center</p>
+                            <p class="shop-dist">1.5 km away</p>
+                        </div>
+                        <span class="shop-badge closing">Closes 5PM</span>
+                    </div>
+                    <div id="smap-shop-2" class="sidebar-shop-row" onclick="smapFocus(2)">
+                        <div class="shop-dot" style="background:#4ade80;"></div>
+                        <div class="shop-info">
+                            <p class="shop-title">Davao Eco-Waste</p>
+                            <p class="shop-dist">2.3 km away</p>
+                        </div>
+                        <span class="shop-badge open">Open</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="dashboard-scripts.js"></script>
+</body>
+</html>
